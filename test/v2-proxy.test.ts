@@ -1,4 +1,4 @@
-import { PassThrough } from "node:stream";
+import { PassThrough, type Readable, type Writable } from "node:stream";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
 
@@ -6,7 +6,7 @@ import { idleState, runningState, translateUpdate } from "../src/v2/updates.ts";
 import { startV2Proxy } from "../src/v2/proxy.ts";
 
 /** A minimal ACP v1 agent used as the proxy's engine inside these tests. */
-function fakeBridge(input: PassThrough, output: PassThrough): void {
+function fakeBridge(input: Readable, output: Writable): void {
     const lines = createInterface({ input });
     lines.on("line", (line) => {
         const frame = JSON.parse(line) as Record<string, unknown>;
@@ -67,7 +67,7 @@ function fakeBridge(input: PassThrough, output: PassThrough): void {
     });
 }
 
-function collect(output: PassThrough): Record<string, unknown>[] {
+function collect(output: Readable): Record<string, unknown>[] {
     const frames: Record<string, unknown>[] = [];
     const lines = createInterface({ input: output });
     lines.on("line", (line) => frames.push(JSON.parse(line) as Record<string, unknown>));

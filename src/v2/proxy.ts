@@ -107,6 +107,7 @@ export function startV2Proxy(options: V2ProxyOptions): { close: () => void } {
     const setState = (state: V2Update): void => {
         // State updates are per session; the proxy tracks one live session at
         // a time, which matches how a single Zed thread drives the agent.
+        console.error(`[dsh-acp] state_update ${JSON.stringify(state)}`);
         sendClientUpdate(currentSessionId, state);
     };
     let currentSessionId: string | undefined;
@@ -151,6 +152,7 @@ export function startV2Proxy(options: V2ProxyOptions): { close: () => void } {
                 };
             case "session/prompt": {
                 const stopReason = mapStopReason(value["stopReason"]);
+                console.error(`[dsh-acp] prompt_response stop=${stopReason} goalActive=${goalActive} promptOpen=${promptOpen}`);
                 if (!goalActive) {
                     setState(idleState(stopReason));
                 } else {
@@ -184,6 +186,7 @@ export function startV2Proxy(options: V2ProxyOptions): { close: () => void } {
             if (method === "initialize") {
                 const requested = frame.params?.["protocolVersion"];
                 v2 = typeof requested === "number" && requested >= 2;
+                console.error(`[dsh-acp] initialize requested=${String(requested)} v2=${v2}`);
                 const params = v2
                     ? {
                           ...frame.params,
@@ -347,6 +350,7 @@ export function startV2Proxy(options: V2ProxyOptions): { close: () => void } {
                 }
                 if (update?.sessionUpdate === GOAL_ACTIVITY_UPDATE) {
                     const active = (update as Record<string, unknown>)["active"] === true;
+                    console.error(`[dsh-acp] goal_activity active=${active} promptOpen=${promptOpen}`);
                     goalActive = active;
                     if (active) {
                         setState(runningState());

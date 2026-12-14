@@ -102,19 +102,6 @@ export async function apply(ctx: Context, config: AppConfig): Promise<void> {
         ...(p["mcpClient"] !== undefined
             ? { mcpClient: p["mcpClient"] as unknown as NonNullable<BridgeHarness["mcpClient"]> }
             : {}),
-        ...(kit.session.appendPluginRecord !== undefined
-            ? {
-                  appendPluginRecord: kit.session
-                      .appendPluginRecord as unknown as NonNullable<BridgeHarness["appendPluginRecord"]>,
-              }
-            : {}),
-        ...(kit.session.pluginRecordOf !== undefined
-            ? {
-                  pluginRecordOf: kit.session.pluginRecordOf as unknown as NonNullable<
-                      BridgeHarness["pluginRecordOf"]
-                  >,
-              }
-            : {}),
     };
 
     await (ctx as unknown as typeof anyCtx).effect(async function* (this: unknown) {

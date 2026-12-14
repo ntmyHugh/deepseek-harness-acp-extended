@@ -5,7 +5,7 @@ import type {
     ElicitationContentValue,
     ElicitationPropertySchema,
 } from "@agentclientprotocol/sdk/unstable";
-import { Service, type Context } from "@deepseek-ai/cordis";
+import { Context, Service } from "@deepseek-ai/cordis";
 import {
     UserQuestionError,
     type AskUserQuestionAnswer,
@@ -320,7 +320,9 @@ export function installAcpUserQuestionProvider(
         };
         const disposeProvider = typeof legacy.registerProvider === "function"
             ? routeLegacyQuestions(service, ask) ?? legacy.registerProvider({ ask })
-            : (service as unknown as { ctx: Context }).ctx.root.on("user-questions/request", ask, { prepend: true });
+            : (service as unknown as { ctx: Context }).ctx[Context.root].on("user-questions/request", ask, {
+                  prepend: true,
+              });
         router = { routes, disposeProvider };
         routers.set(owner, router);
     }
