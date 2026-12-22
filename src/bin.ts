@@ -7,7 +7,7 @@ import { logError } from "./log.ts";
 import { explicitDshPath, HELP_TEXT } from "./settings.ts";
 import { VERSION } from "./version.ts";
 
-const NAME = "deepseek-harness-acp-zed";
+const NAME = "deepseek-harness-acp-extended";
 
 async function bootstrap(): Promise<void> {
     const argv = process.argv.slice(2);

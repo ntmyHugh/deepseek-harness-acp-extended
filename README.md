@@ -1,4 +1,4 @@
-# deepseek-harness-acp-zed
+# deepseek-harness-acp-extended
 
 面向 [Zed](https://zed.dev) 的 DeepSeek Harness ACP 适配器，fork 自
 [`openma-ai/deepseek-harness-acp`](https://github.com/openma-ai/deepseek-harness-acp)。
@@ -9,7 +9,7 @@
 
 - 上游版本基线：`0.4.41`
 - 本 fork 版本：`0.4.41-zed.1`
-- 包名：`deepseek-harness-acp-zed`（**与上游包名不同**，避免 profile 依赖混淆）
+- 包名：`deepseek-harness-acp-extended`（**与上游包名不同**，避免 profile 依赖混淆）
 
 ## 为什么会有这个 fork
 
@@ -77,10 +77,10 @@ pnpm install
 node build.mjs
 pnpm pack --pack-destination ./artifacts
 
-dsh plugin --profile acp add "file:/绝对路径/artifacts/deepseek-harness-acp-zed-0.4.41-zed.1.tgz"
+dsh plugin --profile acp add "file:/绝对路径/artifacts/deepseek-harness-acp-extended-0.4.41-zed.1.tgz"
 ```
 
-更新已安装的版本时，请先 `dsh plugin --profile acp remove deepseek-harness-acp-zed`
+更新已安装的版本时，请先 `dsh plugin --profile acp remove deepseek-harness-acp-extended`
 再 add 新 tarball：旧 spec 指向的 tarball 一旦被删，pnpm 会解析失败。
 
 ## 目录结构
@@ -90,7 +90,7 @@ dsh plugin --profile acp add "file:/绝对路径/artifacts/deepseek-harness-acp-
 | `src/` | TypeScript 源码（`bridge/`、`multi-root/` 与顶层入口） |
 | `src/bridge/replay-queue.ts` | 回放队列（本 fork 新增） |
 | `src/bridge/tool-presenter.ts` | 工具卡片详略过滤（本 fork 新增） |
-| `cordis.patch.yml` | profile 组合补丁（行名已改为 `deepseek-harness-acp-zed/*`） |
+| `cordis.patch.yml` | profile 组合补丁（行名已改为 `deepseek-harness-acp-extended/*`） |
 | `dist/` | `node build.mjs` 的产物（打包时包含） |
 | `docs/zed.md` | Zed 集成说明（与本文档内容对应） |
 | `test/` | vitest 测试 |

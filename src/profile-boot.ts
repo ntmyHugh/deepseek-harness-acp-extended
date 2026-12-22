@@ -70,13 +70,13 @@ function ownRoot(): string {
     return dirname(createRequire(import.meta.url).resolve("../package.json"));
 }
 
-const OWN_BRIDGE_SPECIFIER = "deepseek-harness-acp-zed/bridge";
-const OWN_SERVER_SPECIFIER = "deepseek-harness-acp-zed/server";
-const OWN_PLUGIN_SPECIFIER = "deepseek-harness-acp-zed/plugin";
-const OWN_STDIO_SPECIFIER = "deepseek-harness-acp-zed/stdio";
-const OWN_MULTI_ROOT_SPECIFIER = "deepseek-harness-acp-zed/multi-root";
-const OWN_MULTI_ROOT_FS_SPECIFIER = "deepseek-harness-acp-zed/multi-root/fs";
-const OWN_MULTI_ROOT_SANDBOX_SPECIFIER = "deepseek-harness-acp-zed/multi-root/sandbox";
+const OWN_BRIDGE_SPECIFIER = "deepseek-harness-acp-extended/bridge";
+const OWN_SERVER_SPECIFIER = "deepseek-harness-acp-extended/server";
+const OWN_PLUGIN_SPECIFIER = "deepseek-harness-acp-extended/plugin";
+const OWN_STDIO_SPECIFIER = "deepseek-harness-acp-extended/stdio";
+const OWN_MULTI_ROOT_SPECIFIER = "deepseek-harness-acp-extended/multi-root";
+const OWN_MULTI_ROOT_FS_SPECIFIER = "deepseek-harness-acp-extended/multi-root/fs";
+const OWN_MULTI_ROOT_SANDBOX_SPECIFIER = "deepseek-harness-acp-extended/multi-root/sandbox";
 
 /** Rewrite this package's rows (incl. nested inserts) to absolute entries. */
 function rewriteOwnRows(

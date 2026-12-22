@@ -1,9 +1,9 @@
 {
-  "name": "deepseek-harness-acp-zed",
+  "name": "deepseek-harness-acp-extended",
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.4.42-zed.17",
+  "version": "0.4.42-extended.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/openma-ai/deepseek-harness-acp.git"
