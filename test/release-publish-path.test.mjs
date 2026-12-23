@@ -42,8 +42,8 @@ function packageTarball(root, name, version = "0.4.42", filename = "runtime.tgz"
     return file;
 }
 
-function runtimeTarball(root, version = "0.4.42") { return packageTarball(root, "@openma/deepseek-harness-acp-runtime", version); }
-function shellTarball(root, version = "0.4.42") { return packageTarball(root, "@openma/deepseek-harness-acp", version, "shell.tgz"); }
+function runtimeTarball(root, version = "0.4.42") { return packageTarball(root, "deepseek-harness-acp-extended-runtime", version); }
+function shellTarball(root, version = "0.4.42") { return packageTarball(root, "deepseek-harness-acp-extended", version, "shell.tgz"); }
 
 const NPM_EXECPATH_ENV = "npm_execpath";
 const PUBLISH_STUB_MARKER_ENV = "PUBLISH_STUB_MARKER";

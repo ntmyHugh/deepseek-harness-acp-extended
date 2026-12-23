@@ -55,7 +55,7 @@ const runtimeManifest = json(runtimeFiles, "package/runtime.json");
 const archive = runtimeFiles.get("package/dsh-runtime.tgz");
 assert(archive && archive.length > 0, "runtime package is missing dsh-runtime.tgz");
 
-assert.equal(shellPkg.name, "@openma/deepseek-harness-acp");
+assert.equal(shellPkg.name, "deepseek-harness-acp-extended");
 assert.equal(runtimePkg.name, RUNTIME_PACKAGE_NAME);
 assert.equal(runtimePkg.version, shellPkg.version, "runtime package version must match the shell");
 assert.equal(typeof shellPkg.repository?.url, "string");

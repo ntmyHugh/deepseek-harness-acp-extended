@@ -90,7 +90,7 @@ async function makePackageRoot(options: {
             archive: "dsh-runtime.tgz",
             dsh: DSH_VERSION,
             sha256,
-            runtimePackage: options.runtimePackage ?? { name: "@openma/deepseek-harness-acp-runtime", version: "0.4.41" },
+            runtimePackage: options.runtimePackage ?? { name: "deepseek-harness-acp-extended-runtime", version: "0.4.41" },
             externalPackages: options.externalPackages ?? {},
         }, null, 2)}\n`,
     );
@@ -103,7 +103,7 @@ async function makeRuntimePackage(archive: string): Promise<string> {
     mkdirSync(join(staging, "package"), { recursive: true });
     writeFileSync(
         join(staging, "package", "package.json"),
-        JSON.stringify({ name: "@openma/deepseek-harness-acp-runtime", version: "0.4.41" }),
+        JSON.stringify({ name: "deepseek-harness-acp-extended-runtime", version: "0.4.41" }),
     );
     writeFileSync(join(staging, "package", "dsh-runtime.tgz"), readFileSync(archive));
     const packed = join(staging, "runtime-package.tgz");
@@ -270,7 +270,7 @@ describe("standalone runtime acquisition", () => {
         const packed = await makeRuntimePackage(archive);
         const bytes = readFileSync(packed);
         const registry = await startRegistry({
-            "@openma/deepseek-harness-acp-runtime": {
+            "deepseek-harness-acp-extended-runtime": {
                 tarball: bytes,
                 integrity: `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
             },

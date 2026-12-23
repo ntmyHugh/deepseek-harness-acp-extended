@@ -96,7 +96,7 @@ describe("ACP package manifest", () => {
         // npm and pnpm install optional dependencies by default: a plugin
         // install would still download the native binaries.
         expect(shell.optionalDependencies).toBeUndefined();
-        expect(shell.dependencies).not.toHaveProperty("@openma/deepseek-harness-acp-runtime");
+        expect(shell.dependencies).not.toHaveProperty("deepseek-harness-acp-extended-runtime");
         expect(shell.dependencies).not.toHaveProperty("@deepseek-ai/libreoffice-kit-wasm");
         for (const name of Object.keys(shell.dependencies ?? {})) {
             expect(name.startsWith("@deepseek-ai/"), `${name} must not be a runtime dependency`);
@@ -110,9 +110,9 @@ describe("ACP package manifest", () => {
     });
 
     it("pairs the runtime package with the shell by version", () => {
-        expect(shell.dshAcp?.runtimePackage).toBe("@openma/deepseek-harness-acp-runtime");
+        expect(shell.dshAcp?.runtimePackage).toBe("deepseek-harness-acp-extended-runtime");
         const manifest = runtimePackageManifest(shell.version!);
-        expect(manifest.name).toBe("@openma/deepseek-harness-acp-runtime");
+        expect(manifest.name).toBe("deepseek-harness-acp-extended-runtime");
         expect(manifest.version).toBe(shell.version);
         expect(manifest.repository).toEqual(shell.repository);
         expect(manifest.repository?.url).toBe("git+https://github.com/openma-ai/deepseek-harness-acp.git");
@@ -134,7 +134,7 @@ describe("ACP package manifest", () => {
                 archive: "dsh-runtime.tgz",
                 dsh: "0.2.1-rc.5",
                 sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-                runtimePackage: { name: "@openma/deepseek-harness-acp-runtime", version: "0.4.41" },
+                runtimePackage: { name: "deepseek-harness-acp-extended-runtime", version: "0.4.41" },
             };
             // empty-string sha is the hash of zero bytes, not of this archive
             writeFileSync(manifestPath, `${JSON.stringify(matching)}\n`);
@@ -143,7 +143,7 @@ describe("ACP package manifest", () => {
             writeFileSync(manifestPath, `${JSON.stringify({
                 ...matching,
                 sha256: "03ef647a4f563f88e1ff5d60beba710f16a65b77b3206fc3d0f2f8c4d5d4a5e1",
-                runtimePackage: { name: "@openma/deepseek-harness-acp-runtime", version: "0.4.42" },
+                runtimePackage: { name: "deepseek-harness-acp-extended-runtime", version: "0.4.42" },
             })}\n`);
             expect(() => assertRuntimeManifest({ archive, manifestPath, shellVersion: "0.4.41" }))
                 .toThrow(/does not match shell/);

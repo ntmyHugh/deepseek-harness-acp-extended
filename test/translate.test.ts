@@ -271,6 +271,7 @@ describe("SessionProjection streaming", () => {
     });
 
     it("falls back to the assembled message when no deltas streamed", () => {
+        process.env.DSH_ACP_SHOW_THOUGHTS = "1";
         const p = new SessionProjection();
         const updates = p.onEvent(
             event("assistant/message", {
@@ -336,6 +337,7 @@ describe("SessionProjection streaming", () => {
     });
 
     it("streams reasoning deltas as thought chunks", () => {
+        process.env.DSH_ACP_SHOW_THOUGHTS = "1";
         const p = new SessionProjection();
         const updates = p.onEvent(
             event("assistant/chunk", { turn: 1, step: 0, chunk: { type: "reasoning-delta", index: 0, text: "th" } }),

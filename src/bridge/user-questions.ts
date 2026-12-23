@@ -277,7 +277,7 @@ function rootContextOf(ctx: Context): Context {
     return (ctx as unknown as { root: Context }).root;
 }
 
-const ROUTERS_KEY = Symbol.for("@openma/deepseek-harness-acp/user-question-routers");
+const ROUTERS_KEY = Symbol.for("deepseek-harness-acp-extended/user-question-routers");
 const routers = ((globalThis as Record<PropertyKey, unknown>)[ROUTERS_KEY] ??=
     new WeakMap<object, AcpUserQuestionRouter>()) as WeakMap<object, AcpUserQuestionRouter>;
 

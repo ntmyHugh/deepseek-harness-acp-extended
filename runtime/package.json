@@ -1,5 +1,5 @@
 {
-  "name": "@openma/deepseek-harness-acp-runtime",
+  "name": "deepseek-harness-acp-extended-runtime",
   "private": true,
   "version": "0.0.0",
   "dependencies": {

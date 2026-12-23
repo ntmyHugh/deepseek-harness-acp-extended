@@ -159,10 +159,10 @@ try {
     ], {
         stdio: "inherit", timeout: 180_000, shell: process.platform === "win32" && !useNodeCli,
     });
-    binary = join(root, "node_modules/@openma/deepseek-harness-acp/dist/bin.js");
-    const installed = join(root, "node_modules/@openma/deepseek-harness-acp");
+    binary = join(root, "node_modules/deepseek-harness-acp-extended/dist/bin.js");
+    const installed = join(root, "node_modules/deepseek-harness-acp-extended");
     // A plugin-style install never downloads the runtime.
-    assert(!existsSync(join(root, "node_modules/@openma/deepseek-harness-acp-runtime")), "the shell install pulled the runtime package");
+    assert(!existsSync(join(root, "node_modules/deepseek-harness-acp-extended-runtime")), "the shell install pulled the runtime package");
     assert(!existsSync(join(installed, "vendor", "dsh-runtime.tgz")), "the installed shell carries the runtime archive");
 
     const metadata = JSON.parse(readFileSync(join(installed, "vendor/runtime.json"), "utf8"));

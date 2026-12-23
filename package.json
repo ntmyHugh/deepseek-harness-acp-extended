@@ -1,9 +1,9 @@
 {
-  "name": "@openma/deepseek-harness-acp",
+  "name": "deepseek-harness-acp-extended",
   "publishConfig": {
     "access": "public"
   },
-  "version": "0.4.45",
+  "version": "0.4.45-extended.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/openma-ai/deepseek-harness-acp.git"
@@ -149,7 +149,7 @@
   },
   "dshAcp": {
     "standaloneDsh": "0.3.0-rc.4",
-    "runtimePackage": "@openma/deepseek-harness-acp-runtime",
+    "runtimePackage": "deepseek-harness-acp-extended-runtime",
     "hostCompatibility": {
       "cordisProtocol": 0,
       "policy": "capability-negotiated"

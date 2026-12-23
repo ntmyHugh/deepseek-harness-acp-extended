@@ -1,7 +1,7 @@
 /**
  * Process lifetime binding for stdio ACP transports (issue #89).
  *
- * When `@openma/deepseek-harness-acp` runs inside `dsh --profile acp`, the
+ * When `deepseek-harness-acp-extended` runs inside `dsh --profile acp`, the
  * bundle disables upstream `acp` / `acp-app-startup` so this package owns
  * stdout. That also disables upstream's stdin-EOF shutdown hook, so the
  * stdio adapter must request launcher shutdown itself when the client

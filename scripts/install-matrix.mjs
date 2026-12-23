@@ -3,7 +3,7 @@
  * Isolated real-install matrix for the slim shell + on-demand runtime split.
  *
  * Uses packed artifacts only (never publishes, never touches a user-global
- * prefix). The public npm registry path for @openma/deepseek-harness-acp-runtime
+ * prefix). The public npm registry path for deepseek-harness-acp-extended-runtime
  * is recorded as unverified when the package is not on the registry.
  *
  * Usage:
@@ -176,26 +176,26 @@ try {
     mkdirSync(globalPrefix);
     await runCase("install/npm-global-prefix", async () => {
         npm(["install", "-g", "--prefix", globalPrefix, "--ignore-scripts", "--no-audit", "--no-fund", shell], { stdio: "inherit" });
-        const pkg = join(globalPrefix, "lib/node_modules/@openma/deepseek-harness-acp");
+        const pkg = join(globalPrefix, "lib/node_modules/deepseek-harness-acp-extended");
         // Windows / some npm layouts use node_modules at prefix root for -g --prefix
-        const installed = existsSync(pkg) ? pkg : join(globalPrefix, "node_modules/@openma/deepseek-harness-acp");
+        const installed = existsSync(pkg) ? pkg : join(globalPrefix, "node_modules/deepseek-harness-acp-extended");
         assert(existsSync(join(installed, "package.json")), `missing installed package at ${pkg} or ${installed}`);
         assert(!existsSync(join(installed, "vendor/dsh-runtime.tgz")), "global install carried vendor/dsh-runtime.tgz");
-        assert(!existsSync(join(dirname(installed), "@openma/deepseek-harness-acp-runtime")), "global install pulled the runtime package");
+        assert(!existsSync(join(dirname(installed), "deepseek-harness-acp-extended-runtime")), "global install pulled the runtime package");
         assert.equal(nativesIn(installed).length, 0, `global install pulled native packages: ${nativesIn(installed).join(", ")}`);
         return installed;
     });
 
-    const installedShell = existsSync(join(globalPrefix, "lib/node_modules/@openma/deepseek-harness-acp"))
-        ? join(globalPrefix, "lib/node_modules/@openma/deepseek-harness-acp")
-        : join(globalPrefix, "node_modules/@openma/deepseek-harness-acp");
+    const installedShell = existsSync(join(globalPrefix, "lib/node_modules/deepseek-harness-acp-extended"))
+        ? join(globalPrefix, "lib/node_modules/deepseek-harness-acp-extended")
+        : join(globalPrefix, "node_modules/deepseek-harness-acp-extended");
     const bin = join(installedShell, "dist/bin.js");
 
     await runCase("install/npm-omit-optional", async () => {
         const prefix = join(root, "omit-optional");
         mkdirSync(prefix);
         npm(["install", "--prefix", prefix, "--ignore-scripts", "--omit=optional", "--no-audit", "--no-fund", shell], { stdio: "inherit" });
-        const pkg = join(prefix, "node_modules/@openma/deepseek-harness-acp");
+        const pkg = join(prefix, "node_modules/deepseek-harness-acp-extended");
         assert(existsSync(join(pkg, "package.json")));
         assert(!existsSync(join(pkg, "vendor/dsh-runtime.tgz")));
         assert.equal(nativesIn(pkg).length, 0, "omit=optional still installed natives (or default install leaked them)");
@@ -204,7 +204,7 @@ try {
         const def = join(root, "default-install");
         mkdirSync(def);
         npm(["install", "--prefix", def, "--ignore-scripts", "--no-audit", "--no-fund", shell], { stdio: "inherit" });
-        const defPkg = join(def, "node_modules/@openma/deepseek-harness-acp");
+        const defPkg = join(def, "node_modules/deepseek-harness-acp-extended");
         assert.equal(nativesIn(defPkg).length, 0, "default npm install pulled native optional packages");
         return "omit=optional and default both have no sherpa/libreoffice";
     });
@@ -215,7 +215,7 @@ try {
         mkdirSync(prefix);
         const out = npm(["exec", "--yes", "--prefix", prefix, "--package", shell, "--", "dsh-acp", "--version"]);
         const escapedVersion = shellVersion.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        assert.match(out, new RegExp(`(?:@openma/deepseek-harness-acp )?${escapedVersion}(?:\\r?\\n|$)`, "m"));
+        assert.match(out, new RegExp(`(?:deepseek-harness-acp-extended )?${escapedVersion}(?:\\r?\\n|$)`, "m"));
         return out.trim().split("\n").pop();
     });
 
@@ -243,7 +243,7 @@ try {
     });
 
     try {
-        const version = execFileSync("npm", ["view", "@openma/deepseek-harness-acp-runtime", "version"], {
+        const version = execFileSync("npm", ["view", "deepseek-harness-acp-extended-runtime", "version"], {
             encoding: "utf8", timeout: 30_000,
         }).trim();
         record("standalone/public-registry", "untested",
@@ -252,7 +252,7 @@ try {
         const text = `${error.stdout ?? ""}${error.stderr ?? ""}${error.message ?? ""}`;
         if (/E404|404|Not found/i.test(text)) {
             record("standalone/public-registry", "untested",
-                "public registry 404: @openma/deepseek-harness-acp-runtime is not published; cold start was verified with --runtime-pack only");
+                "public registry 404: deepseek-harness-acp-extended-runtime is not published; cold start was verified with --runtime-pack only");
         } else {
             record("standalone/public-registry", "fail", text.split("\n")[0]);
         }

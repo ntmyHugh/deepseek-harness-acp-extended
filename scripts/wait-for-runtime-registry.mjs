@@ -10,7 +10,7 @@ import { isExecutedAsCli } from "./is-executed-as-cli.mjs";
 import { readTarGzEntries } from "./list-tarball.mjs";
 
 export const PUBLIC_REGISTRY = "https://registry.npmjs.org";
-export const RUNTIME_PACKAGE_NAME = "@openma/deepseek-harness-acp-runtime";
+export const RUNTIME_PACKAGE_NAME = "deepseek-harness-acp-extended-runtime";
 
 const sleep = (ms) => new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
 const now = () => Date.now();

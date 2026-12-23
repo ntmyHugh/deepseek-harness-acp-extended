@@ -13,7 +13,7 @@
  *   3. the archive still sitting in the installed package (`vendor/`), as
  *      produced by `npm run runtime:pack` or placed there by an operator;
  *   4. `DSH_ACP_RUNTIME_PACK` — a locally packed runtime package;
- *   5. the pinned `@openma/deepseek-harness-acp-runtime@<version>` npm
+ *   5. the pinned `deepseek-harness-acp-extended-runtime@<version>` npm
  *      package. Never `latest`, never an ambient install.
  *
  * The runtime is never taken from PATH, the invoking directory, or a global
@@ -52,7 +52,7 @@ import * as tar from "tar";
 import { logDebug, logInfo, logWarn } from "./log.ts";
 
 /** The npm package the standalone launcher acquires the runtime archive from. */
-export const RUNTIME_PACKAGE_NAME = "@openma/deepseek-harness-acp-runtime";
+export const RUNTIME_PACKAGE_NAME = "deepseek-harness-acp-extended-runtime";
 
 /** The marker that identifies a completely materialized runtime tree. */
 const MARKER = ".dsh-acp-runtime";
@@ -350,7 +350,7 @@ async function fetchRuntimeArchive(metadata: RuntimeMetadata, root: string): Pro
     const version = metadata.runtimePackage?.version ?? shellVersion(root);
     if (version === undefined) {
         throw new RuntimeUnavailableError(
-            "the pinned runtime package version is unknown; reinstall @openma/deepseek-harness-acp",
+            "the pinned runtime package version is unknown; reinstall deepseek-harness-acp-extended",
         );
     }
     const url = packumentUrl(name, version);
@@ -571,7 +571,7 @@ export async function resolveStandaloneRuntime(root: string = packageRoot()): Pr
     if (metadata === undefined) {
         throw new RuntimeUnavailableError(
             "the pinned runtime manifest (vendor/runtime.json) is missing from this package; "
-            + "reinstall @openma/deepseek-harness-acp",
+            + "reinstall deepseek-harness-acp-extended",
         );
     }
     const target = cacheTarget(metadata);
